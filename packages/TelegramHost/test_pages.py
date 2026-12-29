@@ -1046,7 +1046,7 @@ class PageSelectionTests(unittest.TestCase):
 
     def test_a_program_in_a_missing_folder_is_refused_before_the_pages(self):
         with tempfile.TemporaryDirectory() as temporary:
-            folder = Path(temporary) / "nope" / "debug"
+            folder = Path(temporary).resolve() / "nope" / "debug"
             self.assertEqual(self.refuse(folder / "Telegram"),
                              f"There is no folder beside the program: {folder}. Pass --program with the path printed by build.py.")
             folder.mkdir(parents=True)
